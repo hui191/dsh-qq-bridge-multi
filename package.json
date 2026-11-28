@@ -1,6 +1,6 @@
 {
   "name": "dsh-qq-bridge",
-  "version": "0.9.10",
+  "version": "0.9.11",
   "description": "通到 QQ：DSH 里的 AI 伙伴和 QQ 双向互通 —— 它说完话自动发到 QQ，你在 QQ 里说的话自动转进 DSH。走 OneBot 11 HTTP（SnowLuma / NapCat）或 QQ 官方机器人（WebSocket），另有一批本机改动（回声锁 / 插队投递 / 群内提醒 / 防冒充…）。本项目派生自 Yuuyuko-uu 的 dsh-qq-link（原 dsh-qq-bridge），见 README 开头。",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",

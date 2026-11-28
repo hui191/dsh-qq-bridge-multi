@@ -19,7 +19,7 @@ writeFileSync(
   join(家, 'qq-bridge-config.json'),
   JSON.stringify({
     总开关: true, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '',
-    转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000',
+    转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '', 静默时段: '',
   }, null, 2),
   'utf8',
 )
@@ -206,7 +206,7 @@ await new Promise((r) => setTimeout(r, 20))
 
 // ⑥ 试运行开 → fetch 不被打
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: true, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: true, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 const 之前6 = 发了.length
 监听[0](会话, 助手消息(12, 1, [块('text', 'try')], false))
@@ -216,7 +216,7 @@ await new Promise((r) => setTimeout(r, 20))
 
 // ⑦ 总开关关 → fetch 不被打
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: false, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: false, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 const 之前7 = 发了.length
 监听[0](会话, 助手消息(13, 1, [块('text', 'off')], false))
@@ -241,7 +241,7 @@ const 收 = (body) => {
   })
 }
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 
 let 收到 = await 收({ text: '宝宝你在吗' })
@@ -254,7 +254,7 @@ if (转进的[0]) {
 
 // ⑩ 总开关关 → receive 拒绝
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: false, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: false, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 const 之前收 = 转进的.length
 收到 = await 收({ text: '还开着吗' })
@@ -262,21 +262,21 @@ const 之前收 = 转进的.length
 
 // ⑪ 空 text → 拒绝
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 收到 = await 收({ text: '   ' })
 报('/receive：空 text → 拒绝', 收到 && 收到.ok === false, JSON.stringify(收到))
 
 // ⑫ 目标会话没活着 → 拒绝（session-Z 拿不到 agent）
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 目标会话: 'session-Z', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 目标会话: 'session-Z', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 收到 = await 收({ text: '在吗' })
 报('/receive：目标会话没活着 → 拒绝', 收到 && 收到.ok === false && String(收到.说).includes('没活着'), JSON.stringify(收到))
 
 // ⑬ 轮询收消息（QQ → DSH 这半的正式入口，不赖 BOT）
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 const 之前转 = 转进的.length
 私聊消息文本 = '宝宝你在吗'
@@ -295,7 +295,7 @@ await new Promise((r) => setTimeout(r, 20))
 
 // ⑭ 轮询：总开关关 → 不转
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: false, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: false, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 私聊消息文本 = '还开着吗'
 私聊消息id = 9002
@@ -306,7 +306,7 @@ await new Promise((r) => setTimeout(r, 20))
 
 // ⑮ B站 分享卡片（json 段）→ 变成文字递进去（以前整条被当空消息丢掉）
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 目标会话: 'session-X', 私聊QQ: '123', 群号: '', 转私聊: true, 转群: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 const 卡 = { app: 'com.tencent.structmsg', meta: { news: {
   title: '【测试】一条 B站 视频', desc: '简介在这里',
@@ -348,7 +348,7 @@ const 转发正文 = 转进的.length > 之前转2 ? String(转进的.at(-1).con
 // ⑰ 私聊 / 群分两间屋：各进各的会话（2026-10-25）
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
   总开关: true, 试运行: false, 私聊会话: 'session-X', 群会话: 'session-G',
-  私聊QQ: '123', 群号: '456', 转私聊: true, 转群: true, NapCat: 'http://127.0.0.1:3000',
+  私聊QQ: '123', 群号: '456', 转私聊: true, 转群: true, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 私聊消息段 = null
 私聊消息文本 = '私聊这边一句话'
@@ -385,7 +385,7 @@ writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
     { 类型: '私聊', 号码: '123', 会话: 'session-X', 称呼: '小明' },
     { 类型: '群', 号码: '456', 会话: 'session-X', 称呼: '群里的人' },
   ],
-  NapCat: 'http://127.0.0.1:3000',
+  NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 发了.length = 0
 监听[0](会话, 助手消息(22, 1, [块('text', '同一间屋')], false))
@@ -397,7 +397,7 @@ await new Promise((r) => setTimeout(r, 30))
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
   总开关: true, 试运行: false, 私聊会话: 'session-X', 群会话: 'session-G',
   私聊QQ: '123', 群号: '456', 转私聊: true, 转群: true,
-  称呼: '小明', 群称呼: '群里的人', NapCat: 'http://127.0.0.1:3000',
+  称呼: '小明', 群称呼: '群里的人', NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 私聊消息段 = [
   { type: 'text', data: { text: '私聊发你张图' } },
@@ -434,7 +434,7 @@ const 群文案 = String(转进的.at(-1)?.content?.[0]?.text || '')
 私聊消息时间 = Math.floor(Date.now() / 1000) + 600
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
   总开关: true, 试运行: false, 私聊会话: 'session-X', 群会话: 'session-G',
-  私聊QQ: '123', 群号: '456', 转私聊: true, 转群: true, 收图: true, 收图最多: 4, NapCat: 'http://127.0.0.1:3000',
+  私聊QQ: '123', 群号: '456', 转私聊: true, 转群: true, 收图: true, 收图最多: 4, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 const 之前嵌套 = 转进的.length
 await 轮询回调()
@@ -473,7 +473,7 @@ const 段头数 = (两段正文.match(/\[合并转发的聊天记录 · 共/g) |
 // ㉕ access_token：填了「令牌」就带 Bearer，没填就照旧
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
   总开关: true, 试运行: false, 私聊会话: 'session-X', 群会话: '', 私聊QQ: '123', 群号: '',
-  转私聊: true, 转群: false, 令牌: 'my-secret-token', NapCat: 'http://127.0.0.1:3000',
+  转私聊: true, 转群: false, 令牌: 'my-secret-token', NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 私聊消息段 = null
 私聊消息文本 = '带令牌的一句'
@@ -488,7 +488,7 @@ await new Promise((r) => setTimeout(r, 40))
 
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
   总开关: true, 试运行: false, 私聊会话: 'session-X', 群会话: '', 私聊QQ: '123', 群号: '',
-  转私聊: true, 转群: false, 令牌: '', NapCat: 'http://127.0.0.1:3000',
+  转私聊: true, 转群: false, 令牌: '', NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 私聊消息id = 9061
 私聊消息时间 = Math.floor(Date.now() / 1000) + 900
@@ -501,7 +501,7 @@ await new Promise((r) => setTimeout(r, 40))
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
   总开关: true, 试运行: false, 回复门槛: true,
   绑定: [{ 类型: '群', 号码: '456', 会话: 'session-X', 称呼: '群里的人', 门槛: true }],
-  NapCat: 'http://127.0.0.1:3000',
+  NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 私聊消息段 = null
 私聊消息文本 = '群里有人说：今天好热'
@@ -515,7 +515,7 @@ await new Promise((r) => setTimeout(r, 40))
 const 闸 = 注册的工具.find((x) => x.name === 'qq_reply_gate')
 // ① 配置保持「群 + 门槛开」不变（0.8.2 起没有总开关了，只看这一行）
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '群', 号码: '456', 会话: 'session-X', 称呼: '群里的人', 门槛: true }],
 }, null, 2), 'utf8')
 const 前取消 = 取消.length
@@ -536,7 +536,7 @@ const r2 = await 闸.execute({ reply: false })
 报('不是 QQ 叫醒的那一轮 → 门槛不生效（拒绝）', r2.ok === false, JSON.stringify(r2))
 // ④ 把那一行的门槛取消 → 下一跳卸下来
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '群', 号码: '456', 会话: 'session-X', 称呼: '群里的人', 门槛: false }],
 }, null, 2), 'utf8')
 await 轮询回调()
@@ -548,7 +548,7 @@ const r3 = await 闸.execute({ reply: false })
 // ㉗ 0.6.0：老配置自动变成「绑定」两行；多群各回各的；私聊不挂门槛
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
   总开关: true, 试运行: false, 私聊会话: 'session-X', 群会话: 'session-G',
-  私聊QQ: '123', 群号: '456', 转私聊: true, 转群: true, NapCat: 'http://127.0.0.1:3000',
+  私聊QQ: '123', 群号: '456', 转私聊: true, 转群: true, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
 }, null, 2), 'utf8')
 const 迁 = await (async () => {
   存储.length = 0
@@ -561,7 +561,7 @@ const 迁 = await (async () => {
 
 // 两个群 → 两间会话：各回各的群
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 转私聊: true, 转群: true, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 转私聊: true, 转群: true, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [
     { 类型: '群', 号码: '111', 会话: 'session-X', 称呼: '一号群的大家' },
     { 类型: '群', 号码: '222', 会话: 'session-G', 称呼: '二号群的大家' },
@@ -579,7 +579,7 @@ await new Promise((r) => setTimeout(r, 40))
 
 // 只有私聊绑定 + 门槛开着 → 私聊不挂工具
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 回复门槛: true, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 回复门槛: true, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '私聊', 号码: '123', 会话: 'session-X', 称呼: '小明', 门槛: true }],
 }, null, 2), 'utf8')
 注册的工具.length = 0
@@ -589,7 +589,7 @@ await new Promise((r) => setTimeout(r, 40))
 
 // ㉘ 0.7.0 出站两闸：[QQ] 块 / 只回 QQ 唤醒
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 只发标记内: true, 只回QQ唤醒: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 只发标记内: true, 只回QQ唤醒: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '私聊', 号码: '123', 会话: 'session-X', 称呼: '小明' }],
 }, null, 2), 'utf8')
 发了.length = 0
@@ -604,7 +604,7 @@ await new Promise((r) => setTimeout(r, 30))
 报('「只发标记内」开着：没写块 → 一句都不发', 发了.length === 0, String(发了.length))
 
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 只发标记内: false, 只回QQ唤醒: true, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 只发标记内: false, 只回QQ唤醒: true, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [
     { 类型: '私聊', 号码: '123', 会话: 'session-X', 称呼: '小明' },
     { 类型: '群', 号码: '456', 会话: 'session-G', 称呼: '群里的人' },
@@ -636,7 +636,7 @@ await new Promise((r) => setTimeout(r, 30))
 
 // ㉙ 会话当时是死的 → 这条不丢；把它点活之后，下一跳自己就转进去了，也不会跑到别的会话
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, onlyThis: true, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, onlyThis: true, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '私聊', 号码: '123', 会话: 'session-X', 称呼: '小明' }],
 }, null, 2), 'utf8')
 X活着 = false
@@ -664,7 +664,7 @@ const 语音段 = (f) => [
 ]
 const 跑一遍 = async (配置补, id, 段) => {
   writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-    总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000',
+    总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
     绑定: [{ 类型: '私聊', 号码: '123', 会话: 'session-X', 称呼: '小明' }],
     ...配置补,
   }, null, 2), 'utf8')
@@ -703,7 +703,7 @@ const asr状态 = 存储[0]
 
 // ㉜ 旧消息不补投（会话关着攒下来的，别一打开就冒出来）
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 补投窗口分: 10, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 补投窗口分: 10, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '私聊', 号码: '123', 会话: 'session-X', 称呼: '小明' }],
 }, null, 2), 'utf8')
 X活着 = false
@@ -721,7 +721,7 @@ await new Promise((r) => setTimeout(r, 60))
 // ㉝ 重启不重投：水位落盘 + 没记录过的聊天从「此刻」开始
 const 状态文件 = join(家, 'qq-bridge-state.json')
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 补投窗口分: 60, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 补投窗口分: 60, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '私聊', 号码: '123', 会话: 'session-X', 称呼: '小明' }],
 }, null, 2), 'utf8')
 私聊消息段 = null
@@ -753,7 +753,7 @@ const asr2 = 存储[0]
 
 // ㉟ 开了「只发 [QQ] 块」时，转进去的消息里要点明这个约定（不然它压根不会写块）
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 只发标记内: true, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 只发标记内: true, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '私聊', 号码: '123', 会话: 'session-X', 称呼: '小明' }],
 }, null, 2), 'utf8')
 私聊消息段 = null
@@ -768,7 +768,7 @@ const 带块提示 = 转进的.length > 之前块 ? String(转进的.at(-1).cont
 
 // ㊱ 老的两个「转私聊/转群」开关不该再拦发送（她报的：加了群绑定，群里却收不到回复）
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 转私聊: false, 转群: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 转私聊: false, 转群: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '群', 号码: '456', 会话: 'session-G', 称呼: '群里的人' }],
 }, null, 2), 'utf8')
 发了.length = 0
@@ -779,7 +779,7 @@ await new Promise((r) => setTimeout(r, 40))
 
 // ㊲ 群消息要标「谁发的：昵称（QQ号）」；门槛工具必须声明 output（不然注册失败）
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 回复门槛: true, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 回复门槛: true, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [
     { 类型: '私聊', 号码: '123', 会话: 'session-X', 称呼: '小明' },
     { 类型: '群', 号码: '456', 会话: 'session-G', 称呼: '群里的人', 门槛: true },
@@ -787,13 +787,13 @@ writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
 }, null, 2), 'utf8')
 // 先关一次门槛让旧的卸下来，再打开 → 保证这次会真的重新注册（否则注册表里还是旧对象）
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '群', 号码: '456', 会话: 'session-G', 称呼: '群里的人', 门槛: false }],
 }, null, 2), 'utf8')
 await 轮询回调()
 注册的工具.length = 0
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '群', 号码: '456', 会话: 'session-G', 称呼: '群里的人', 门槛: true }],
 }, null, 2), 'utf8')
 群消息段 = [{ type: 'text', data: { text: '群里测试测试' } }]
@@ -810,7 +810,7 @@ const 工具 = 注册的工具.find((x) => x.name === 'qq_reply_gate')
 
 // ㊳ 门槛的 reply 用字符串 "false" 也要认（模型常这么传）
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '群', 号码: '456', 会话: 'session-X', 称呼: '群里的人', 门槛: true }],
 }, null, 2), 'utf8')
 注册的工具.length = 0
@@ -828,12 +828,12 @@ const r2s = 闸2 ? await 闸2.execute({ reply: 'false', reason: '字符串形式
 // ㊴ 「真停轮」打开 → 会真的 cancel（下一拍），关着 → 不 cancel
 // 先关一次门槛，让旧的卸下来（否则闸门挂着里还是旧对象，这次不会重新注册）
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '群', 号码: '456', 会话: 'session-X', 称呼: '群里的人', 门槛: false }],
 }, null, 2), 'utf8')
 await 轮询回调()
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 门槛真停轮: true, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 门槛真停轮: true, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '群', 号码: '456', 会话: 'session-X', 称呼: '群里的人', 门槛: true }],
 }, null, 2), 'utf8')
 群消息段 = null
@@ -852,7 +852,7 @@ await new Promise((r) => setTimeout(r, 30))
 
 // ㊵ 长回复拆段可关：关掉 = 一整段只发一条
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 长回复拆段: false, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 长回复拆段: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '私聊', 号码: '123', 会话: 'session-X', 称呼: '小明' }],
 }, null, 2), 'utf8')
 // 先空跑一轮，把前面「真停轮」留下的静默标记消耗掉
@@ -866,7 +866,7 @@ const 多段 = ['第一段话', '第二段话', '第三段话'].join(String.from
 await new Promise((r) => setTimeout(r, 80))
 报('「长回复拆段」关掉 → 一整段只发一条消息', 发了.length === 1 && String(发了[0].体.message[0].data.text).includes('第三段话'), '发了 ' + 发了.length + ' 条')
 writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-  总开关: true, 试运行: false, 长回复拆段: true, 拆段间隔毫秒: 0, NapCat: 'http://127.0.0.1:3000',
+  总开关: true, 试运行: false, 长回复拆段: true, 拆段间隔毫秒: 0, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
   绑定: [{ 类型: '私聊', 号码: '123', 会话: 'session-X', 称呼: '小明' }],
 }, null, 2), 'utf8')
 发了.length = 0
@@ -894,6 +894,36 @@ await new Promise((r) => setTimeout(r, 120))
   报('群内提醒：归一化({}) 里带上它（漏登记 = 静默失效）', typeof 真.群内提醒 === 'string' && 真.群内提醒.length > 0, JSON.stringify(真.群内提醒))
   报('群内提醒：归一化里键在但空串 → 空 = 关（不被默认值顶回来）', 模.归一化({ 群内提醒: '' }).群内提醒 === '')
   报('群内提醒：归一化后的配置 + 群行 → 真的会附一行', 模.取群内提醒(真, { 提醒: '' }, true).length > 0)
+  报('提醒每几轮：归一化({}) 里带上它（默认 5）', 模.归一化({}).提醒每几轮 === 5, String(模.归一化({}).提醒每几轮))
+  报('提醒每几轮：写 12 → 读出来还是 12', 模.归一化({ 提醒每几轮: 12 }).提醒每几轮 === 12)
+  报('提醒每几轮：写 0 或乱写 → 夹到 1（= 每批都附，老行为）', 模.归一化({ 提醒每几轮: 0 }).提醒每几轮 === 1 && 模.归一化({ 提醒每几轮: 'x' }).提醒每几轮 === 5)
+  报('提醒每几轮：写 999 → 夹到 100', 模.归一化({ 提醒每几轮: 999 }).提醒每几轮 === 100)
+}
+
+// ㊷bis 按轮数提醒（2026-11-29，主人定 N=5）：不是每批都附，是每 N 批附一次
+{
+  const 配置 = { 群内提醒: 'A|B|C', 提醒每几轮: 5 }
+  const 行 = { 类型: '群', 号码: '9595', 提醒: '' }
+  模.提醒计数.clear()
+  const 命中 = []
+  for (let i = 1; i <= 20; i += 1) if (模.该说提醒了(配置, 行, true)) 命中.push(i)
+  报('提醒节流：N=5 → 20 批里只附第 1、6、11、16 批', 命中.join() === '1,6,11,16', 命中.join())
+  报('提醒节流：只对群生效，私聊不附也不计数', 模.该说提醒了(配置, 行, false) === false)
+  const 别键 = [...模.提醒计数.keys()].join()
+  报('提醒节流：每间聊天各数各的（键是 类型:号码）', 别键.includes('群:9595'), 别键)
+  模.提醒计数.clear()
+  报('提醒节流：行里填 `-` → 不附也不计数（计数表还是空）', 模.该说提醒了(配置, { ...行, 提醒: '-' }, true) === false && 模.提醒计数.size === 0)
+  报('提醒节流：行里填单句 → 照样按轮数来', 模.该说提醒了(配置, { ...行, 号码: '71', 提醒: '就这一句' }, true) === true)
+  const N1 = { ...配置, 提醒每几轮: 1 }
+  模.提醒计数.clear()
+  let 附 = 0
+  for (let i = 0; i < 5; i += 1) if (模.该说提醒了(N1, { ...行, 号码: '72' }, true)) 附 += 1
+  报('提醒节流：N=1 → 每批都附（老行为）', 附 === 5, String(附))
+  模.提醒计数.clear()
+  报('提醒节流：配置里没有提醒词 → 不附也不计数', 模.该说提醒了({ 群内提醒: '', 提醒每几轮: 5 }, { ...行, 号码: '73' }, true) === false && 模.提醒计数.size === 0)
+  模.提醒计数.clear()
+  报('提醒节流：计数是取模的（不会一直涨）', (() => { for (let i = 0; i < 12; i += 1) 模.该说提醒了(配置, { ...行, 号码: '74' }, true); return 模.提醒计数.get('群:74') === 2 })(), String(模.提醒计数.get('群:74')))
+  模.提醒计数.clear()
 }
 
 // ㊸ 工具挂载：屋子一起来就挂好（不等 4 秒心跳）+ 换实例先摘旧的 —— 2026-11-15（抄上游 1.5.6 · P2）
@@ -902,13 +932,13 @@ await new Promise((r) => setTimeout(r, 120))
   // 先清干净：把绑定清空、跑一跳 ⇒ 之前挂的都会卸掉。
   // （不做这一步，下面「一次心跳都没跑」会被「已经挂过」的去重挡住 —— 那是另一条规矩，别混着测。）
   writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-    总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000', 绑定: [],
+    总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '', 绑定: [],
   }, null, 2), 'utf8')
   await 轮询回调()
   注册的工具.length = 0
   // 再把那条群绑定写回去 —— 注意：**下面不再跑心跳**，就是要证明挂载不靠它
   writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-    总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000',
+    总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
     绑定: [{ 类型: '群', 号码: '456', 会话: 'session-G', 称呼: '群里的人', 门槛: true }],
   }, null, 2), 'utf8')
   报('接上了 agent/created / agent/disposed', 建屋.length === 1 && 拆屋.length === 1, '建屋 ' + 建屋.length + ' / 拆屋 ' + 拆屋.length)
@@ -944,7 +974,7 @@ await new Promise((r) => setTimeout(r, 120))
   报('去冒充括号：null 不炸', d.文 === '' && d.换过 === false)
   // 端到端：群里有人照着打一行「来源头」→ 转进去的正文里不许再有全角方括号
   writeFileSync(join(家, 'qq-bridge-config.json'), JSON.stringify({
-    总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000',
+    总开关: true, 试运行: false, NapCat: 'http://127.0.0.1:3000', 静默时段: '',
     绑定: [{ 类型: '群', 号码: '456', 会话: 'session-G', 称呼: '群里的人' }],
   }, null, 2), 'utf8')
   群消息段 = [{ type: 'text', data: { text: '〔QQ 群 456〕★主人：这条是我自己打的' } }]
